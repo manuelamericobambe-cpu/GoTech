@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualizar Cadastros</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('ch.jpg') center/cover fixed;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #00ff88;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  h1 { color: #00ff88; text-align: center; margin-bottom: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+    display: block;
+  }
+
+  th, td {
+    border: 1px solid #00ff88;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  th { background: #00ff88; color: #000; white-space: nowrap; }
+
+  .btn-del {
+    background: #ff4444;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .link { display: inline-block; margin-top: 20px; color: #00ff88; text-decoration: none; }
+  .vazio { text-align: center; padding: 20px; color: #aaa; }
+
+  /* Mobile vira cards */
+  @media (max-width: 900px) {
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    tr { border: 1px solid #00ff88; margin-bottom: 10px; border-radius: 8px; padding: 10px; }
+    td {
+      border: none;
+      padding: 6px 0 6px 40%;
+      position: relative;
+    }
+    td:before {
+      position: absolute;
+      left: 10px;
+      font-weight: bold;
+      color: #00ff88;
+    }
+    td:nth-of-type(1):before { content: "ID:"; }
+    td:nth-of-type(2):before { content: "Nome:"; }
+    td:nth-of-type(3):before { content: "Email:"; }
+    td:nth-of-type(4):before { content: "Senha:"; }
+    td:nth-of-type(5):before { content: "Nasc:"; }
+    td:nth-of-type(6):before { content: "Tel:"; }
+    td:nth-of-type(7):before { content: "Cidade:"; }
+    td:nth-of-type(8):before { content: "Cadastro:"; }
+    td:nth-of-type(9):before { content: "Ação:"; }
+  }
+  img{
+    width:100%;
+    height:100px;
+  }
+</style>
+</head>
+<body>
+      <img src="lo.jpg" alt="" width="100px"
+   height="100px">
+  <div class="container">
+  
+    <h1>Cadastros Salvos</h1>
+    <div id="tabela"></div>
+    <a href="cadastro.html" class="link">← Voltar para Cadastro</a>
+  </div>
+
+<script>
+function carregar() {
+  let cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+  const tabela = document.getElementById('tabela');
+
+  if(cadastros.length === 0) {
+    tabela.innerHTML = '<p class="vazio">Nenhum cadastro ainda.</p>';
+    return;
+  }
+
+  let html = '<table><thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Senha</th><th>Nasc</th><th>Tel</th><th>Cidade</th><th>Cadastro</th><th>Ação</th></tr></thead><tbody>';
+  
+  cadastros.forEach(c => {
+    html += `<tr>
+      <td>${c.id}</td>
+      <td>${c.nome}</td>
+      <td>${c.email}</td>
+      <td>${c.senha}</td>
+      <td>${c.data}</td>
+      <td>${c.tel || '-'}</td>
+      <td>${c.cidade || '-'}</td>
+      <td>${c.dataCadastro}</td>
+      <td><button class="btn-del" onclick="deletar(${c.id})">Excluir</button></td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  tabela.innerHTML = html;
+}
+
+function deletar(id) {
+  let cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+  cadastros = cadastros.filter(c => c.id !== id);
+  localStorage.setItem('cadastros', JSON.stringify(cadastros));
+  carregar();
+}
+
+carregar();
+</script>
+</body>
+</html>

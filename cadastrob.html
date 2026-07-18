@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Visualizar - Ango-Fucture</title>
+<style>
+    body { font-family: 'Segoe UI'; background: #0f172a; color: #fff; padding: 20px; }
+    .container { max-width: 1000px; margin: auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h2 { color: #38bdf8; }
+    .card { background: #1e293b; padding: 25px; border-radius: 12px; }
+    input { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: none; background: #334155; color: #fff; box-sizing: border-box; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid #334155; text-align: left; }
+    th { background: #2563eb; }
+    button.delete { background: #dc2626; border: none; color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    .btn-voltar { background: #2563eb; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; }
+    .total { color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>📋 Pessoas Cadastradas</h2>
+        <a href="cadastro.html" class="btn-voltar">+ Novo Cadastro</a>
+    </div>
+
+    <div class="card">
+        <input type="text" id="buscar" placeholder="🔍 Buscar por nome ou email..." onkeyup="buscar()">
+        <p class="total">Total: <span id="total">0</span> pessoas</p>
+        <table id="tabelaPessoas">
+            <thead>
+                <tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Curso</th><th>Data</th><th>Ação</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let pessoas = JSON.parse(localStorage.getItem('pessoas')) || [];
+
+function listar() {
+    const tabela = document.querySelector('#tabelaPessoas tbody');
+    tabela.innerHTML = '';
+    pessoas.forEach(p => {
+        tabela.innerHTML += `
+            <tr>
+                <td>${p.nome}</td>
+                <td>${p.email}</td>
+                <td>${p.telefone}</td>
+                <td>${p.curso}</td>
+                <td>${p.data}</td>
+                <td><button class="delete" onclick="deletar(${p.id})">Excluir</button></td>
+            </tr>
+        `;
+    });
+    document.getElementById('total').innerText = pessoas.length;
+}
+
+function deletar(id) {
+    if(confirm("Tem certeza que deseja excluir?")) {
+        pessoas = pessoas.filter(p => p.id !== id);
+        localStorage.setItem('pessoas', JSON.stringify(pessoas));
+        listar();
+    }
+}
+
+function buscar() {
+    const termo = document.getElementById('buscar').value.toLowerCase();
+    const linhas = document.querySelectorAll('#tabelaPessoas tbody tr');
+    linhas.forEach(l => {
+        const texto = l.innerText.toLowerCase();
+        l.style.display = texto.includes(termo) ? '' : 'none';
+    });
+}
+
+listar(); // carrega ao abrir
+</script>
+</body>
+</html>
